@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey to Mars | An Interactive Experience</title>
+    <meta name="description" content="Explore the red planet in this immersive web experience.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="stylesheet" href="output.css">
+</head>
+
+<body class="cursor-none">
+    <!-- Custom Cursor -->
+    <div
+        class="custom-cursor z-[9999] pointer-events-none fixed top-0 left-0 w-4 h-4 rounded-full bg-accent mix-blend-screen opacity-0 transition-opacity duration-300">
+    </div>
+    <div
+        class="custom-cursor-follower z-[9998] pointer-events-none fixed top-0 left-0 w-12 h-12 rounded-full border border-accent/50 mix-blend-screen opacity-0 transition-opacity duration-300">
+    </div>
+
+    <!-- Film Grain -->
+    <div class="grain-overlay z-[9997] pointer-events-none fixed inset-0 opacity-30 mix-blend-overlay"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress fixed top-0 left-0 h-1 bg-accent z-[9999] origin-left"></div>
+
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- Hero Section -->
+            <section class="hero w-screen h-screen relative flex items-center justify-center overflow-hidden bg-black">
+                <!-- Multi-layer parallax -->
+                <div class="hero-bg px-layer absolute inset-[-10%] z-0" data-speed="0.2"></div>
+                <div class="stars absolute inset-0 z-10 opacity-70 px-layer" data-speed="0.5"></div>
+
+                <!-- Glowing orb in background -->
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-600/20 rounded-full blur-[120px] z-10 hero-glow">
+                </div>
+
+                <div class="hero-content relative z-20 text-center px-4 flex flex-col items-center mt-12">
+                    <h1
+                        class="hero-title text-6xl md:text-9xl font-space font-bold text-white mb-4 tracking-tighter drop-shadow-2xl">
+                        <span class="block overflow-hidden"><span class="hero-title-line block">JOURNEY TO</span></span>
+                        <span class="block overflow-hidden"><span
+                                class="text-accent mars-gradient hero-title-line block">MARS</span></span>
+                    </h1>
+                    <p
+                        class="hero-subtitle text-xl md:text-3xl text-gray-300 font-inter max-w-3xl font-light mb-12 drop-shadow-lg">
+                        Embark on humanity's next great leap. Explore the mysteries of the Red Planet.
+                    </p>
+                    <div class="magnetic-wrap">
+                        <button
+                            class="explore-btn magnetic-btn glass-panel px-10 py-5 rounded-full text-white font-space font-medium tracking-wide hover:bg-white/10 transition-colors duration-300 flex items-center gap-3 backdrop-blur-xl border-white/20 shadow-[0_0_30px_rgba(255,77,0,0.3)] hover:shadow-[0_0_50px_rgba(255,77,0,0.6)]">
+                            <span class="text-lg">Begin Exploration</span>
+                            <svg class="btn-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-60">
+                    <span class="text-xs font-space tracking-[0.2em] text-white uppercase">Scroll</span>
+                    <div class="w-[1px] h-16 bg-white/20 relative overflow-hidden">
+                        <div class="w-full h-1/2 bg-accent absolute top-0 left-0 scroll-line-anim"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Solar System Section -->
+            <section class="solar-system w-screen h-screen relative bg-black overflow-hidden z-20">
+                <!-- GSAP Pin Container for the Solar System Animation -->
+                <div class="solar-sticky w-full h-full flex items-center justify-center overflow-hidden">
+                    <div class="text-center absolute top-12 md:top-24 z-30 w-full pointer-events-none">
+                        <span
+                            class="block text-accent font-space uppercase tracking-[0.4em] text-xs md:text-sm font-semibold opacity-0 solar-title-anim mb-2">Cosmic
+                            Neighbourhood</span>
+                        <h2
+                            class="text-3xl md:text-5xl font-space font-bold text-white mt-1 solar-title-anim opacity-0 drop-shadow-xl">
+                            Our Solar System</h2>
+                    </div>
+
+                    <!-- The Solar System Wrapper we will scale -->
+                    <div
+                        class="solar-wrapper relative w-[800px] h-[800px] flex items-center justify-center -translate-y-10 md:-translate-y-0">
+                        <div
+                            class="sun absolute w-16 h-16 md:w-24 md:h-24 rounded-full bg-gradient-to-tr from-yellow-300 via-orange-400 to-red-500 shadow-[0_0_80px_rgba(255,165,0,0.8)] z-10">
+                        </div>
+
+                        <!-- Orbits and Planets -->
+                        <!-- Mercury -->
+                        <div
+                            class="orbit-mercury absolute w-[140px] h-[140px] md:w-[200px] md:h-[200px] rounded-full border border-white/20 border-dashed flex justify-center z-10">
+                            <div class="planet-mercury-reverse w-full h-full flex justify-center items-start">
+                                <div
+                                    class="planet mercury w-2 h-2 md:w-3 md:h-3 bg-gray-400 rounded-full shadow-[inset_-1px_-1px_3px_rgba(0,0,0,0.8)] -mt-1 md:-mt-1.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Venus -->
+                        <div
+                            class="orbit-venus absolute w-[220px] h-[220px] md:w-[320px] md:h-[320px] rounded-full border border-white/10 flex justify-center z-10">
+                            <div class="planet-venus-reverse w-full h-full flex justify-center items-start">
+                                <div
+                                    class="planet venus w-3 h-3 md:w-5 md:h-5 bg-[#e3bb76] rounded-full shadow-[inset_-2px_-2px_4px_rgba(0,0,0,0.8)] -mt-1.5 md:-mt-2.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Earth -->
+                        <div
+                            class="orbit-earth absolute w-[320px] h-[320px] md:w-[460px] md:h-[460px] rounded-full border border-blue-400/20 flex justify-center z-10">
+                            <div class="planet-earth-reverse w-full h-full flex justify-center items-start">
+                                <div
+                                    class="planet earth w-4 h-4 md:w-6 md:h-6 bg-blue-500 rounded-full shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.8)] -mt-2 md:-mt-3 flex items-center justify-center relative">
+                                    <div class="orbit-moon absolute w-8 h-8 rounded-full border border-white/20">
+                                        <div class="w-1 h-1 md:w-1.5 md:h-1.5 bg-gray-300 rounded-full -mt-0.5 ml-3">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mars -->
+                        <div
+                            class="orbit-mars absolute w-[450px] h-[450px] md:w-[680px] md:h-[680px] rounded-full border border-accent/30 border-dashed flex justify-center z-30">
+                            <div class="planet-mars-reverse w-full h-full flex justify-center items-start">
+                                <div
+                                    class="planet mars-interactive cursor-pointer w-6 h-6 md:w-8 md:h-8 bg-gradient-to-tr from-[#6b1400] via-[#c23e00] to-orange-500 rounded-full shadow-[0_0_20px_rgba(255,77,0,0.6),inset_-2px_-2px_6px_rgba(0,0,0,0.9)] -mt-3 md:-mt-4 relative group">
+                                    <div
+                                        class="mars-tooltip absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] md:text-xs font-space text-white font-bold tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none drop-shadow-md bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-accent/30">
+                                        Mars</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Asteroid Belt visual representation -->
+                        <div
+                            class="orbit-asteroids absolute w-[600px] h-[600px] md:w-[900px] md:h-[900px] rounded-full border-4 border-dashed border-gray-600/30">
+                        </div>
+                    </div>
+
+                    <!-- Polaroids Container -->
+                    <div class="polaroids-container absolute inset-0 pointer-events-none z-50">
+                        <div
+                            class="polaroid absolute top-[15%] left-[5%] md:left-[15%] w-36 md:w-56 p-2 md:p-3 bg-white shadow-2xl rounded-sm transform -rotate-12 scale-50 opacity-0">
+                            <img src="https://dm0qx8t0i9gc9.cloudfront.net/thumbnails/video/GTYSdDW/realistic-beautiful-planet-mars-from-deep-space_hf6i07zfx_thumbnail-1080_01.png"
+                                class="w-full aspect-square object-cover" alt="Mars">
+                            <p
+                                class="text-center font-space text-gray-800 text-[10px] md:text-sm mt-1 md:mt-3 font-bold">
+                                Mars from space</p>
+                        </div>
+                        <div
+                            class="polaroid absolute top-[10%] right-[5%] md:right-[15%] w-40 md:w-64 p-2 md:p-3 bg-white shadow-2xl rounded-sm transform rotate-6 scale-50 opacity-0 md:mt-10">
+                            <img src="https://images.fineartamerica.com/images-medium-large-5/1-artwork-of-a-ring-around-mars-mark-garlickscience-photo-library.jpg"
+                                class="w-full aspect-[4/3] object-cover" alt="Mars">
+                            <p
+                                class="text-center font-space text-gray-800 text-[10px] md:text-sm mt-1 md:mt-3 font-bold">
+                                Mars Rings</p>
+                        </div>
+                        <div
+                            class="polaroid absolute bottom-[20%] left-[10%] md:left-[25%] w-36 md:w-52 p-2 md:p-3 bg-white shadow-2xl rounded-sm transform rotate-12 scale-50 opacity-0">
+                            <img src="https://media.istockphoto.com/id/1794574184/photo/phobos-and-deimos-moons-of-the-red-planet.jpg?s=612x612&w=0&k=20&c=KQulk9f1FVOmrLFqYopc0FwE6V8GhKHG5HLdImhmsTM="
+                                class="w-full aspect-square object-cover" alt="Mars">
+                            <p
+                                class="text-center font-space text-gray-800 text-[10px] md:text-sm mt-1 md:mt-3 font-bold">
+                                Martian Moons</p>
+                        </div>
+                        <div
+                            class="polaroid absolute bottom-[15%] right-[10%] md:right-[25%] w-36 md:w-48 p-2 md:p-3 bg-white shadow-2xl rounded-sm transform -rotate-6 scale-50 opacity-0 md:mb-10">
+                            <img src="https://scitechdaily.com/images/NASA-Perseverance-Rover-Explores-Ancient-River.jpg"
+                                class="w-full aspect-square object-cover" alt="Mars">
+                            <p
+                                class="text-center font-space text-gray-800 text-[10px] md:text-sm mt-1 md:mt-3 font-bold">
+                                Surface of Mars</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Introduction Section -->
+            <section
+                class="intro min-h-screen relative z-30 py-32 px-6 md:px-12 flex flex-col justify-center bg-zinc-950 backdrop-blur-sm border-t border-white/5 overflow-hidden">
+                <!-- Background ambient glow -->
+                <div
+                    class="absolute -left-1/4 top-0 w-1/2 h-full bg-orange-600/5 blur-[150px] rounded-full pointer-events-none">
+                </div>
+
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+                    <div class="intro-text space-y-10">
+                        <div class="overflow-hidden">
+                            <span
+                                class="block text-accent font-space uppercase tracking-[0.4em] text-sm font-semibold intro-stagger">Mission
+                                Overview</span>
+                        </div>
+                        <h2 class="text-5xl md:text-7xl font-space font-bold text-white leading-[1.1] split-text">A New
+                            Frontier for Humanity</h2>
+                        <p class="text-gray-400 font-inter text-xl leading-relaxed font-light intro-stagger">
+                            For centuries, Mars has captivated our imagination. Now, we stand on the precipice of
+                            becoming a multi-planetary species. The challenges are enormous, but the potential for
+                            discovery is boundless.
+                        </p>
+                        <div
+                            class="stats-grid grid grid-cols-2 md:grid-cols-4 gap-8 pt-10 border-t border-white/10 intro-stagger">
+                            <div class="stat-item group cursor-default">
+                                <h4
+                                    class="text-accent text-4xl lg:text-5xl font-space font-bold mb-3 inline-block relative">
+                                    <span class="stat-num" data-val="140">0</span>M
+                                    <div
+                                        class="absolute -bottom-2 left-0 w-0 h-[2px] bg-accent transition-all duration-500 group-hover:w-full">
+                                    </div>
+                                </h4>
+                                <p class="text-sm text-gray-500 font-inter pr-2 font-light">Miles on avg from Earth</p>
+                            </div>
+                            <div class="stat-item group cursor-default">
+                                <h4
+                                    class="text-accent text-4xl lg:text-5xl font-space font-bold mb-3 inline-block relative">
+                                    <span class="stat-num" data-val="-81">0</span>°F
+                                    <div
+                                        class="absolute -bottom-2 left-0 w-0 h-[2px] bg-accent transition-all duration-500 group-hover:w-full">
+                                    </div>
+                                </h4>
+                                <p class="text-sm text-gray-500 font-inter pr-2 font-light">Average temperature</p>
+                            </div>
+                            <div class="stat-item group cursor-default">
+                                <h4
+                                    class="text-accent text-4xl lg:text-5xl font-space font-bold mb-3 inline-block relative">
+                                    <span class="stat-num" data-val="687">0</span>
+                                    <div
+                                        class="absolute -bottom-2 left-0 w-0 h-[2px] bg-accent transition-all duration-500 group-hover:w-full">
+                                    </div>
+                                </h4>
+                                <p class="text-sm text-gray-500 font-inter pr-2 font-light">Days in a Martian year</p>
+                            </div>
+                            <div class="stat-item group cursor-default">
+                                <h4
+                                    class="text-accent text-4xl lg:text-5xl font-space font-bold mb-3 inline-block relative">
+                                    24<span class="text-2xl">h</span> 37<span class="text-2xl">m</span>
+                                    <div
+                                        class="absolute -bottom-2 left-0 w-0 h-[2px] bg-accent transition-all duration-500 group-hover:w-full">
+                                    </div>
+                                </h4>
+                                <p class="text-sm text-gray-500 font-inter pr-2 font-light">Length of a single day</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="intro-visual relative h-[700px] w-full rounded-[2.5rem] overflow-hidden glass-panel p-3 group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20 pointer-events-none mix-blend-overlay">
+                        </div>
+                        <img src="images/intro.jpg" alt="Mars Surface"
+                            class="w-full h-full object-cover rounded-[2rem] transform scale-110 intro-img filter contrast-125 saturate-150">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-10 rounded-[2rem]">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exploration Section -->
+            <section class="exploration min-h-screen py-32 px-6 md:px-12 bg-black relative">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-28 section-header">
+                        <div class="overflow-hidden mb-4"><span
+                                class="block text-accent font-space uppercase tracking-[0.4em] text-sm font-semibold explore-stagger">Eyes
+                                in the Sky</span></div>
+                        <h2 class="text-4xl md:text-6xl font-space font-bold text-white mt-4 split-text">Orbital
+                            Missions</h2>
+                        <p class="text-gray-400 font-inter text-lg max-w-2xl mx-auto mt-6 explore-stagger font-light">
+                            NASA & ISRO satellites monitoring Mars from above.</p>
+                    </div>
+
+                    <div class="cards-container grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <!-- Card 1: Mangalyaan -->
+                        <div class="tilt-card-wrapper explore-stagger perspective-1000">
+                            <div class="explore-card group relative h-[600px] cursor-none shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 rounded-3xl"
+                                onclick="this.classList.toggle('clicked')">
+                                <div
+                                    class="card-flip-inner relative w-full h-full text-center transition-transform duration-1000 transform-style-3d pointer-events-auto">
+
+                                    <!-- Front -->
+                                    <div
+                                        class="card-front absolute inset-0 w-full h-full backface-hidden rounded-3xl overflow-hidden pointer-events-none">
+                                        <img src="https://images3.alphacoders.com/104/thumb-1920-1047940.jpg"
+                                            alt="Mangalyaan"
+                                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110 z-0 filter brightness-[0.7] group-hover:brightness-90">
+                                        <div
+                                            class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black/95 z-10 transition-opacity duration-500">
+                                        </div>
+                                        <div class="absolute inset-0 z-20 p-8 flex flex-col justify-end text-left">
+                                            <div
+                                                class="transform transition-transform duration-700 group-hover:-translate-y-4">
+                                                <h3
+                                                    class="text-3xl font-space font-bold text-white mb-2 flex items-center gap-3 drop-shadow-lg">
+                                                    Mangalyaan <span
+                                                        class="text-sm text-gray-400 font-inter font-medium tracking-normal">(ISRO)</span>
+                                                    <span
+                                                        class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                                                </h3>
+                                                <p
+                                                    class="text-orange-400 text-xs tracking-[0.2em] font-space font-bold uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-700 mt-2">
+                                                    Tap to view data</p>
+                                            </div>
+                                            <div
+                                                class="absolute top-8 right-8 w-12 h-12 rounded-full border border-white/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-700 scale-50 group-hover:scale-100 backdrop-blur-md bg-white/5">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                    stroke="white" stroke-width="2">
+                                                    <path d="M12 5v14m-7-7h14" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl bg-gradient-to-tr from-orange-500/20 to-transparent z-30">
+                                        </div>
+                                    </div>
+
+                                    <!-- Back -->
+                                    <div
+                                        class="card-back absolute inset-0 w-full h-full backface-hidden rounded-3xl bg-[#0a0a0c] border border-white/10 p-10 flex flex-col items-center justify-center rotate-y-180 pointer-events-none shadow-[inset_0_0_50px_rgba(249,115,22,0.1)]">
+                                        <h3
+                                            class="text-3xl font-space font-bold text-orange-500 mb-6 drop-shadow-[0_0_10px_rgba(249,115,22,0.3)] text-center">
+                                            Mars Orbiter Mission</h3>
+                                        <p
+                                            class="text-gray-300 font-inter text-base md:text-lg leading-relaxed text-center font-light">
+                                            India's first interplanetary mission. It successfully studied Martian
+                                            morphology, mineralogy, and the Martian atmosphere, showcasing ISRO's
+                                            cost-effective engineering.
+                                        </p>
+                                        <div
+                                            class="mt-8 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center bg-white/5 hover:bg-white/10 transition-colors">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white"
+                                                stroke-width="2">
+                                                <path d="M19 12H5m7 7-7-7 7-7" />
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: MRO -->
+                        <div class="tilt-card-wrapper explore-stagger md:mt-16 perspective-1000">
+                            <div class="explore-card group relative h-[600px] cursor-none shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 rounded-3xl"
+                                onclick="this.classList.toggle('clicked')">
+                                <div
+                                    class="card-flip-inner relative w-full h-full text-center transition-transform duration-1000 transform-style-3d pointer-events-auto">
+
+                                    <!-- Front -->
+                                    <div
+                                        class="card-front absolute inset-0 w-full h-full backface-hidden rounded-3xl overflow-hidden pointer-events-none">
+                                        <img src="https://www.nasa.gov/wp-content/uploads/2023/03/mro_1.jpg?w=1041"
+                                            alt="MRO"
+                                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110 z-0 filter brightness-[0.7] group-hover:brightness-100">
+                                        <div
+                                            class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black/95 z-10 transition-opacity duration-500">
+                                        </div>
+                                        <div class="absolute inset-0 z-20 p-8 flex flex-col justify-end text-left">
+                                            <div
+                                                class="transform transition-transform duration-700 group-hover:-translate-y-4">
+                                                <h3
+                                                    class="text-3xl font-space font-bold text-white mb-2 flex items-center gap-3 drop-shadow-lg">
+                                                    MRO <span
+                                                        class="text-sm text-gray-400 font-inter font-medium tracking-normal">(NASA)</span>
+                                                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                                                </h3>
+                                                <p
+                                                    class="text-cyan-400 text-xs tracking-[0.2em] font-space font-bold uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-700 mt-2">
+                                                    Tap to view data</p>
+                                            </div>
+                                            <div
+                                                class="absolute top-8 right-8 w-12 h-12 rounded-full border border-white/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-700 scale-50 group-hover:scale-100 backdrop-blur-md bg-white/5">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                    stroke="white" stroke-width="2">
+                                                    <path d="M12 5v14m-7-7h14" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl bg-gradient-to-tr from-cyan-400/20 to-transparent z-30">
+                                        </div>
+                                    </div>
+
+                                    <!-- Back -->
+                                    <div
+                                        class="card-back absolute inset-0 w-full h-full backface-hidden rounded-3xl bg-[#0a0a0c] border border-white/10 p-10 flex flex-col items-center justify-center rotate-y-180 pointer-events-none shadow-[inset_0_0_50px_rgba(34,211,238,0.1)]">
+                                        <h3
+                                            class="text-3xl font-space font-bold text-cyan-400 mb-6 drop-shadow-[0_0_10px_rgba(34,211,238,0.3)] text-center">
+                                            Mars Reconnaissance Orbiter</h3>
+                                        <p
+                                            class="text-gray-300 font-inter text-base md:text-lg leading-relaxed text-center font-light">
+                                            Equipped with the powerful HiRISE camera, MRO has captured incredibly
+                                            detailed images of the Martian surface, helping identify landing sites and
+                                            signs of ancient water.
+                                        </p>
+                                        <div
+                                            class="mt-8 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center bg-white/5 hover:bg-white/10 transition-colors">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white"
+                                                stroke-width="2">
+                                                <path d="M19 12H5m7 7-7-7 7-7" />
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: MAVEN -->
+                        <div class="tilt-card-wrapper explore-stagger perspective-1000">
+                            <div class="explore-card group relative h-[600px] cursor-none shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 rounded-3xl"
+                                onclick="this.classList.toggle('clicked')">
+                                <div
+                                    class="card-flip-inner relative w-full h-full text-center transition-transform duration-1000 transform-style-3d pointer-events-auto">
+
+                                    <!-- Front -->
+                                    <div
+                                        class="card-front absolute inset-0 w-full h-full backface-hidden rounded-3xl overflow-hidden pointer-events-none">
+                                        <img src="https://lasp.colorado.edu/maven/files/2016/01/maven_vertical_limb.jpg"
+                                            alt="MAVEN"
+                                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110 z-0 filter brightness-[0.7] group-hover:brightness-100">
+                                        <div
+                                            class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black/95 z-10 transition-opacity duration-500">
+                                        </div>
+                                        <div class="absolute inset-0 z-20 p-8 flex flex-col justify-end text-left">
+                                            <div
+                                                class="transform transition-transform duration-700 group-hover:-translate-y-4">
+                                                <h3
+                                                    class="text-3xl font-space font-bold text-white mb-2 flex items-center gap-3 drop-shadow-lg">
+                                                    MAVEN <span
+                                                        class="text-sm text-gray-400 font-inter font-medium tracking-normal">(NASA)</span>
+                                                    <span
+                                                        class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                                                </h3>
+                                                <p
+                                                    class="text-purple-400 text-xs tracking-[0.2em] font-space font-bold uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-700 mt-2">
+                                                    Tap to view data</p>
+                                            </div>
+                                            <div
+                                                class="absolute top-8 right-8 w-12 h-12 rounded-full border border-white/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-700 scale-50 group-hover:scale-100 backdrop-blur-md bg-white/5">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                    stroke="white" stroke-width="2">
+                                                    <path d="M12 5v14m-7-7h14" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none blur-xl bg-gradient-to-tr from-purple-400/20 to-transparent z-30">
+                                        </div>
+                                    </div>
+
+                                    <!-- Back -->
+                                    <div
+                                        class="card-back absolute inset-0 w-full h-full backface-hidden rounded-3xl bg-[#0a0a0c] border border-white/10 p-10 flex flex-col items-center justify-center rotate-y-180 pointer-events-none shadow-[inset_0_0_50px_rgba(192,132,252,0.1)]">
+                                        <h3
+                                            class="text-3xl font-space font-bold text-purple-400 mb-6 drop-shadow-[0_0_10px_rgba(192,132,252,0.3)] text-center">
+                                            MAVEN</h3>
+                                        <p
+                                            class="text-gray-300 font-inter text-base md:text-lg leading-relaxed text-center font-light">
+                                            Mars Atmosphere and Volatile Evolution. MAVEN studies the Red Planet's upper
+                                            atmosphere to determine how Mars lost its atmosphere and water over time.
+                                        </p>
+                                        <div
+                                            class="mt-8 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center bg-white/5 hover:bg-white/10 transition-colors">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white"
+                                                stroke-width="2">
+                                                <path d="M19 12H5m7 7-7-7 7-7" />
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insight Section (Interactive Toggles/Slider) -->
+            <!-- Discoveries Section -->
+            <section class="discoveries min-h-screen py-32 px-6 md:px-12 bg-[#050505] relative overflow-hidden">
+                <div class="max-w-7xl mx-auto relative z-10">
+                    <div class="text-center mb-24">
+                        <span
+                            class="block text-accent font-space uppercase tracking-[0.4em] text-sm font-semibold mb-4">Scientific
+                            Milestones</span>
+                        <h2 class="text-5xl md:text-7xl font-space font-bold text-white mb-6">Global Achievements</h2>
+                        <p class="text-gray-400 font-inter text-lg max-w-2xl mx-auto font-light">Major breakthroughs
+                            from space organizations uncovering the secrets of the Red Planet.</p>
+                    </div>
+
+                    <div class="discoveries-grid grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- NASA Card -->
+                        <div
+                            class="discovery-card glass-panel p-10 rounded-[2.5rem] border border-white/5 hover:border-accent/30 transition-all duration-700 group h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-6 mb-8">
+                                    <div
+                                        class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-colors">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" class="text-accent">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <path d="m12 8 4 4-4 4M8 12h8" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-space font-bold text-white">NASA</h3>
+                                        <p class="text-xs text-accent tracking-[0.2em] font-space uppercase">United
+                                            States</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-xl font-space font-semibold text-white/90 mb-4">Habitability & Organic
+                                    Discovery</h4>
+                                <ul class="space-y-4 text-gray-400 font-inter font-light">
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Curiosity rover
+                                            confirmed <strong>Gale Crater</strong> once contained a habitable freshwater
+                                            lake.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Detection of
+                                            <strong>organic molecules</strong> (building blocks of life) in
+                                            3.7-billion-year-old rocks.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Discovery of vast
+                                            <strong>subsurface water ice</strong> deposits spanning the northern
+                                            regions.</span></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="mt-8 pt-8 border-t border-white/5 opacity-50 group-hover:opacity-100 transition-opacity">
+                                <span class="text-[10px] font-space uppercase tracking-widest text-gray-500">Key
+                                    Mission: Perseverance / Curiosity</span>
+                            </div>
+                        </div>
+
+                        <!-- ISRO Card -->
+                        <div
+                            class="discovery-card glass-panel p-10 rounded-[2.5rem] border border-white/5 hover:border-accent/30 transition-all duration-700 group h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-6 mb-8">
+                                    <div
+                                        class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-colors">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" class="text-accent">
+                                            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-space font-bold text-white">ISRO</h3>
+                                        <p class="text-xs text-accent tracking-[0.2em] font-space uppercase">India</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-xl font-space font-semibold text-white/90 mb-4">Atmospheric &
+                                    Morphological Study</h4>
+                                <ul class="space-y-4 text-gray-400 font-inter font-light">
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span><strong>MOM
+                                                (Mangalyaan)</strong> successfully reached Mars orbit on the very first
+                                            attempt.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Detailed mapping of
+                                            <strong>Martian dust storms</strong> and seasonal changes in the
+                                            atmosphere.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>High-resolution
+                                            imaging of <strong>ice caps</strong> and volcanic structures across the
+                                            planet.</span></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="mt-8 pt-8 border-t border-white/5 opacity-50 group-hover:opacity-100 transition-opacity">
+                                <span class="text-[10px] font-space uppercase tracking-widest text-gray-500">Key
+                                    Mission: Mars Orbiter Mission</span>
+                            </div>
+                        </div>
+
+                        <!-- ESA Card -->
+                        <div
+                            class="discovery-card glass-panel p-10 rounded-[2.5rem] border border-white/5 hover:border-accent/30 transition-all duration-700 group h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-6 mb-8">
+                                    <div
+                                        class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-colors">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" class="text-accent">
+                                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)" />
+                                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-space font-bold text-white">ESA</h3>
+                                        <p class="text-xs text-accent tracking-[0.2em] font-space uppercase">Europe</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-xl font-space font-semibold text-white/90 mb-4">Water History &
+                                    Mineralogy</h4>
+                                <ul class="space-y-4 text-gray-400 font-inter font-light">
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span><strong>Mars
+                                                Express</strong> traced the 4-billion-year history of liquid water
+                                            across the globe.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Discovery of
+                                            <strong>hydrated minerals</strong> that form only in the presence of
+                                            water.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Detection of
+                                            <strong>methane</strong> in the atmosphere, a potential biosignature for
+                                            microbial life.</span></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="mt-8 pt-8 border-t border-white/5 opacity-50 group-hover:opacity-100 transition-opacity">
+                                <span class="text-[10px] font-space uppercase tracking-widest text-gray-500">Key
+                                    Mission: Mars Express</span>
+                            </div>
+                        </div>
+
+                        <!-- CNSA Card -->
+                        <div
+                            class="discovery-card glass-panel p-10 rounded-[2.5rem] border border-white/5 hover:border-accent/30 transition-all duration-700 group h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-6 mb-8">
+                                    <div
+                                        class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-colors">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" class="text-accent">
+                                            <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-space font-bold text-white">CNSA</h3>
+                                        <p class="text-xs text-accent tracking-[0.2em] font-space uppercase">China</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-xl font-space font-semibold text-white/90 mb-4">Utopia Planitia
+                                    Exploration</h4>
+                                <ul class="space-y-4 text-gray-400 font-inter font-light">
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span><strong>Zhurong
+                                                rover</strong> found evidence of an ancient shoreline in Utopia
+                                            Planitia.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Discovery of
+                                            <strong>compacted soil layers</strong> likely formed by ancient water or ice
+                                            activity.</span></li>
+                                    <li class="flex gap-3"><span class="text-accent">•</span> <span>Confirmed presence
+                                            of <strong>hydrated sulphate minerals</strong> linked to past aquatic
+                                            environments.</span></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="mt-8 pt-8 border-t border-white/5 opacity-50 group-hover:opacity-100 transition-opacity">
+                                <span class="text-[10px] font-space uppercase tracking-widest text-gray-500">Key
+                                    Mission: Tianwen-1 / Zhurong</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quotes Section -->
+            <section class="quotes h-screen relative flex items-center justify-center overflow-hidden bg-black">
+                <!-- Parallax background for quotes -->
+                <div class="absolute inset-0 opacity-40 px-layer" data-speed="0.1">
+                    <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=2000&auto=format&fit=crop"
+                        class="w-full h-full object-cover grayscale" alt="Mars Surface background">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black"></div>
+
+                <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+                    <div class="quotes-container h-80 relative flex items-center justify-center">
+                        <!-- Quote 1 -->
+                        <div
+                            class="quote-item absolute inset-0 flex flex-col items-center justify-center opacity-0 transform translate-y-8">
+                            <p class="text-3xl md:text-5xl font-space font-medium text-white mb-8 italic leading-tight">
+                                "The first human beings to land on Mars should not come back. They should be the
+                                beginning of a build-up of a colony."
+                            </p>
+                            <cite class="text-accent font-space text-sm tracking-[0.3em] uppercase">— Buzz Aldrin</cite>
+                        </div>
+                        <!-- Quote 2 -->
+                        <div
+                            class="quote-item absolute inset-0 flex flex-col items-center justify-center opacity-0 transform translate-y-8">
+                            <p class="text-3xl md:text-5xl font-space font-medium text-white mb-8 italic leading-tight">
+                                "Mars tugs at the human imagination like no other planet... a shimmering red presence in
+                                the night sky."
+                            </p>
+                            <cite class="text-accent font-space text-sm tracking-[0.3em] uppercase">— John Noble
+                                Wilford</cite>
+                        </div>
+                        <!-- Quote 3 -->
+                        <div
+                            class="quote-item absolute inset-0 flex flex-col items-center justify-center opacity-0 transform translate-y-8">
+                            <p class="text-3xl md:text-5xl font-space font-medium text-white mb-8 italic leading-tight">
+                                "Mars is where the science is, it's where the challenge is, and it's where the future
+                                is."
+                            </p>
+                            <cite class="text-accent font-space text-sm tracking-[0.3em] uppercase">— Robert
+                                Zubrin</cite>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conclusion Section -->
+            <section
+                class="conclusion h-screen relative flex flex-col items-center justify-center px-4 bg-black overflow-hidden z-0">
+                <div class="conclusion-bg absolute inset-0 bg-[url('images/conclusion.jpg')] bg-cover bg-center opacity-40 px-layer"
+                    data-speed="0.3"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+
+                <div class="relative z-10 text-center conclusion-content flex flex-col items-center">
+                    <h2 class="text-6xl md:text-8xl font-space font-bold text-white mb-8 split-text drop-shadow-2xl">The
+                        Next Chapter</h2>
+                    <p
+                        class="text-2xl text-gray-300 font-inter max-w-3xl mx-auto drop-shadow-lg font-light leading-relaxed">
+                        Our journey to Mars is not just about exploring a new world, but about preserving the spirit of
+                        discovery that makes us human.
+                    </p>
+                </div>
+
+                <footer
+                    class="absolute bottom-10 w-full text-center text-gray-500 font-inter text-sm z-10 tracking-widest font-light">
+                    <p>&copy; 2026 SPACE EXPLORATION INITIATIVE. DESIGN CONCEPT.</p>
+                </footer>
+            </section>
+        </div>
+    </div>
+
+    <!-- GSAP and Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        space: ['Cinzel', 'serif'],
+                        inter: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: '#ff4d00', // Premium Mars Orange
+                    },
+                    animation: {
+                        'spin-slow': 'spin 80s linear infinite',
+                        'spin-super-slow': 'spin 120s linear infinite',
+                        'spin-reverse-slow': 'spin 140s linear infinite reverse',
+                        'shine': 'shine 1.5s ease-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        shine: {
+                            '100%': { left: '125%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

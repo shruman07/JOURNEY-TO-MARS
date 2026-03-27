@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* Custom Base Styles */
+:root {
+    --accent: #ff4d00;
+    --dark: #050505;
+    --light: #f5f5f5;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--light);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    cursor: none;
+    /* Hide default cursor */
+}
+
+a,
+button {
+    cursor: none;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.text-accent {
+    color: var(--accent);
+}
+
+.bg-accent-subtle {
+    background-color: rgba(255, 77, 0, 0.1);
+}
+
+.border-accent-subtle {
+    border-color: rgba(255, 77, 0, 0.2);
+}
+
+.hover-bg-accent-subtle:hover {
+    background-color: rgba(255, 77, 0, 0.2);
+}
+
+/* Hero Gradient Text */
+.mars-gradient {
+    /* Richer gradient */
+    background: linear-gradient(135deg, #ff2a00 0%, #ff7300 50%, #ffaa00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block;
+}
+
+/* Custom Background for Hero */
+.hero-bg {
+    background-image: url('images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    /* Handled by GSAP parallax */
+}
+
+/* Stars background */
+.stars {
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2.5px 2.5px at 90px 40px, rgba(255, 100, 0, 0.8), rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 130px 80px, #ffffff, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+/* Film Grain */
+.grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+}
+
+/* Mars Texture Box Shadow & Filter */
+.mars-texture {
+    filter: contrast(130%) brightness(90%) saturate(120%);
+}
+
+.hero-glow {
+    animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+/* Custom orbits animation */
+.moon-phobos {
+    top: 50%;
+    left: -15%;
+    transform-origin: 215% 50%;
+    /* Adjusted for new sizing */
+    animation: orbit 14s linear infinite;
+}
+
+.moon-deimos {
+    top: 50%;
+    left: -35%;
+    transform-origin: 235% 50%;
+    animation: orbit 30s linear infinite reverse;
+}
+
+@keyframes orbit {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.orbit-ring-anim {
+    animation-name: orbit;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.orbit-planet-reverse {
+    animation-name: orbit;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: reverse;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    align-items: flex-start;
+}
+
+/* Split Text Utility */
+.char {
+    display: inline-block;
+    overflow: hidden;
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+/* Scroll Line Anim */
+.scroll-line-anim {
+    animation: scrollLine 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+@keyframes scrollLine {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(200%);
+    }
+}
+
+/* Magnetic Wrapper */
+.magnetic-wrap {
+    display: inline-block;
+    padding: 20px;
+    /* Interaction area */
+}
+
+/* 3D Tilt Wrapper */
+.tilt-card-wrapper {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.explore-card {
+    will-change: transform;
+    transform-style: preserve-3d;
+}
+
+/* Bulletproof text reveal */
+.card-paragraph {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    margin-top: 0;
+}
+
+.explore-card:hover .card-paragraph {
+    max-height: 200px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 1rem;
+}
+
+/* 3D Flip Utilities */
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.transform-style-3d {
+    transform-style: preserve-3d;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+    transform: rotateY(180deg);
+}
+
+.explore-card.clicked .card-flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 77, 0, 0.4);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* Toggle Content (FIXED) */
+.toggle-content {
+    overflow: hidden;
+    display: none;
+    /* hidden by default */
+}
