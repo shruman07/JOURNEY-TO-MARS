@@ -1,3 +1,5 @@
+Deployed link- hackathon-lovat-three.vercel.app
+<br>
 This is my first hackathon project!
 <br>
 ### 🚀 Tech Stack
